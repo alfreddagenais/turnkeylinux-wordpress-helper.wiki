@@ -22,7 +22,15 @@ echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | tee /etc/apt
 # Update your package list so you can install what you want later (doesn't update your packages themselves). apt update
 ```
 
-5) Replacing Apache + PHP 7.3 With Apache + PHP 7.4
+5) Add PPA for PHP 7.4
+Add the `ondrej/php` which has PHP 7.4 package and other required PHP extensions.
+```
+apt install software-properties-common
+add-apt-repository ppa:ondrej/php
+apt update
+```
+
+6) Replacing Apache + PHP 7.3 With Apache + PHP 7.4
 The following commands are what I run to upgrade my Apache Wordpress Installation from PHP 7.3 to 7.4.
 
 ```
@@ -34,7 +42,7 @@ service apache2 stop
 apt-get remove libapache2-mod-php7.3 -y && apt-get install libapache2-mod-php7.4 -y
 
 apt-get remove php7.3-*
-apt-get install php7.4-mysql php7.4-bcmath php7.4-zip php7.4-curl php7.4-mbstring php7.4-gd -y
+apt install php7.4-common php7.4-mysql php7.4-xml php7.4-xmlrpc php7.4-curl php7.4-gd php7.4-imagick php7.4-cli php7.4-dev php7.4-imap php7.4-mbstring php7.4-opcache php7.4-soap php7.4-zip php7.4-intl php7.4-bcmath -y
 
 service apache2 start
 ```
