@@ -9,7 +9,13 @@ I have an Issue with some plugin of my Wordpress and I need to upgrade the laste
 ssh root@12.34.56.789
 ```
 
-4) Run the following commands to add Ondrej's packages to your sources so that you can easily install PHP 7.3 packages.
+4) Make sure your Debian server is having the latest packages by running the following command.
+```
+apt update
+apt upgrade
+```
+
+5) Run the following commands to add Ondrej's packages to your sources so that you can easily install PHP 7.3 packages.
 ```
 apt update && apt install -y apt-transport-https lsb-release ca-certificates
 
@@ -22,7 +28,7 @@ echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | tee /etc/apt
 # Update your package list so you can install what you want later (doesn't update your packages themselves). apt update
 ```
 
-5) Add PPA for PHP 7.4
+6) Add PPA for PHP 7.4
 Add the `ondrej/php` which has PHP 7.4 package and other required PHP extensions.
 ```
 apt install software-properties-common
@@ -30,7 +36,7 @@ add-apt-repository ppa:ondrej/php
 apt update
 ```
 
-6) Replacing Apache + PHP 7.3 With Apache + PHP 7.4
+7) Replacing Apache + PHP 7.3 With Apache + PHP 7.4
 The following commands are what I run to upgrade my Apache Wordpress Installation from PHP 7.3 to 7.4.
 
 ```
