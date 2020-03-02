@@ -26,7 +26,7 @@ echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | tee /etc/apt
 The following commands are what I run to upgrade my Apache Wordpress Installation from PHP 7.0 to 7.3.
 
 ```
-sudo apt dist-upgrade -y
+apt dist-upgrade -y
 
 # Now update and upgrade to PHP 7.3
 service apache2 stop
