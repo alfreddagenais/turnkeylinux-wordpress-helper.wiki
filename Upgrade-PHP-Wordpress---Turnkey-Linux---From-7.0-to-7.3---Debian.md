@@ -5,12 +5,12 @@ I have an Issue with some plugin of my Wordpress and I need to upgrade the laste
 2) Install it
 
 3) Login with SSH client: 
-`
+```
 ssh root@12.34.56.789
-`
+```
 
 4) Run the following commands to add Ondrej's packages to your sources so that you can easily install PHP 7.3 packages.
-`
+```
 apt update && apt install -y apt-transport-https lsb-release ca-certificates
 
 # Add Ondrej's GPG key to tell Debian you trust his packages.
@@ -20,12 +20,12 @@ wget -q https://packages.sury.org/php/apt.gpg -O- | apt-key add -
 echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/php.list
 
 # Update your package list so you can install what you want later (doesn't update your packages themselves). apt update
-`
+```
 
 5) Replacing Apache + PHP 7.0 With Apache + PHP 7.3
 The following commands are what I run to upgrade my Apache Wordpress Installation from PHP 7.0 to 7.3.
 
-`
+```
 sudo apt dist-upgrade -y
 
 # Now update and upgrade to PHP 7.3
@@ -37,4 +37,4 @@ apt-get remove php7.0-*
 apt-get install php7.3-mysql php7.3-bcmath php7.3-zip php7.3-curl php7.3-mbstring php7.3-gd -y
 
 service apache2 start
-`
+```
