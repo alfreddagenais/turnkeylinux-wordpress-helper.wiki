@@ -28,13 +28,21 @@ echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | tee /etc/apt
 # Update your package list so you can install what you want later (doesn't update your packages themselves). apt update
 ```
 
-6) Add PPA for PHP 7.4
-Add the `ondrej/php` which has PHP 7.4 package and other required PHP extensions.
+6) <strike>Add PPA for PHP 7.4</strike>
+
+<strike>Add the `ondrej/php` which has PHP 7.4 package and other required PHP extensions.</strike>
+
 ```
-apt install software-properties-common
-add-apt-repository ppa:ondrej/php
-apt update
+NO MORE NEEDED !!!!!!--- apt install software-properties-common
+NO MORE NEEDED !!!!!!--- add-apt-repository ppa:ondrej/php
+NO MORE NEEDED !!!!!!--- apt update
 ```
+
+@JedMeister mention here we do not need any more this step
+https://github.com/alfreddagenais/turnkeylinux-wordpress-helper/issues/1#issue-1113996185
+
+This will create a [FrankenDebian](https://wiki.debian.org/DontBreakDebian#Don.27t_make_a_FrankenDebian) 
+
 
 7) Replacing Apache + PHP 7.3 With Apache + PHP 7.4
 The following commands are what I run to upgrade my Apache Wordpress Installation from PHP 7.3 to 7.4.
